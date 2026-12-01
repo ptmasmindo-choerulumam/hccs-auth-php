@@ -37,7 +37,7 @@ function readStats(): array
 
 putenv('HCCS_PAGE_NAME=admin');
 
-$validator = new HccsCredentialValidator('http://mock-hccs:8080/api/auth/me', null, null, 3);
+$validator = new HccsCredentialValidator('http://mock-hccs:8080/api/auth/me', null, 3);
 
 // valid token should pass
 resetStats();

@@ -10,7 +10,7 @@ use Awakmas\HccsAuth\HccsCredentialValidator;
 
 putenv('HCCS_PAGE_NAME=admin');
 
-$validator = new HccsCredentialValidator('http://mock-hccs:8080/api/auth/me', null, null, 3);
+$validator = new HccsCredentialValidator('http://mock-hccs:8080/api/auth/me', null, 3);
 
 $validator->assertValidAuthorizationHeader('Bearer valid-token');
 

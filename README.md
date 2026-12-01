@@ -17,8 +17,6 @@ use Nyholm\Psr7\Factory\Psr17Factory;
 
 // .env (lihat .env.example):
 // HCCS_PAGE_NAME=admin
-// atau
-// HCCS_APP_NAME=admin
 $validator = new HccsCredentialValidator('http://api/api/auth/me');
 $factory = new Psr17Factory();
 $middleware = new HccsAuthMiddleware($validator, $factory);
@@ -29,3 +27,13 @@ $middleware = new HccsAuthMiddleware($validator, $factory);
 ```bash
 php ./tests/run-tests.php
 ```
+
+## GitHub Action publish Composer
+
+Workflow: [.github/workflows/publish-composer.yml](/home/choerulumam/awakmas-project/libs/hccs-auth-php/.github/workflows/publish-composer.yml)
+
+Set repository secrets:
+- `PACKAGIST_USERNAME`
+- `PACKAGIST_TOKEN`
+
+Workflow akan validasi package lalu trigger update package di Packagist saat push tag `v*` atau manual `workflow_dispatch`.

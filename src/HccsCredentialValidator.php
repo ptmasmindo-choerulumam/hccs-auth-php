@@ -15,7 +15,6 @@ final class HccsCredentialValidator
     public function __construct(
         private readonly string $hccsMeUrl,
         ?string $hccsHasAccessUrl = null,
-        ?string $pageName = null,
         private readonly int $timeoutSeconds = 10
     ) {
         $resolvedHasAccessUrl = trim((string) ($hccsHasAccessUrl ?: getenv('HCCS_HAS_ACCESS_URL') ?: ''));
@@ -23,9 +22,9 @@ final class HccsCredentialValidator
             $resolvedHasAccessUrl = $this->deriveHasAccessUrl($hccsMeUrl);
         }
 
-        $resolvedPageName = trim((string) ($pageName ?: getenv('HCCS_PAGE_NAME') ?: getenv('HCCS_APP_NAME') ?: ''));
+        $resolvedPageName = trim((string) (getenv('HCCS_PAGE_NAME') ?: ''));
         if ($resolvedPageName === '') {
-            throw new InvalidArgumentException('pageName or appName is required via constructor or env HCCS_PAGE_NAME/HCCS_APP_NAME');
+            throw new InvalidArgumentException('HCCS_PAGE_NAME is required in environment (.env)');
         }
 
         $this->hccsHasAccessUrl = $resolvedHasAccessUrl;
