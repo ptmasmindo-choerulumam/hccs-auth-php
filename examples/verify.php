@@ -2,12 +2,15 @@
 
 declare(strict_types=1);
 
-require __DIR__ . '/../vendor/autoload.php';
+require __DIR__ . '/../src/CredentialValidationException.php';
+require __DIR__ . '/../src/HccsCredentialValidator.php';
 
 use Awakmas\HccsAuth\CredentialValidationException;
 use Awakmas\HccsAuth\HccsCredentialValidator;
 
-$validator = new HccsCredentialValidator('http://mock-hccs:8080/api/auth/me', 3);
+putenv('HCCS_PAGE_NAME=admin');
+
+$validator = new HccsCredentialValidator('http://mock-hccs:8080/api/auth/me', null, null, 3);
 
 $validator->assertValidAuthorizationHeader('Bearer valid-token');
 
